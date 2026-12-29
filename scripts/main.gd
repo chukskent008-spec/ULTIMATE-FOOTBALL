@@ -16,6 +16,7 @@ var info_label: Label
 var shoot_now := false
 var pass_now := false
 var sprint_now := false
+var touch_direction := Vector2.ZERO
 
 func _ready() -> void:
 	_add_input("up", KEY_W)
@@ -222,6 +223,26 @@ func _build_ui() -> void:
 	sprint_button.anchor_bottom = 1
 	sprint_button.button_down.connect(func(): sprint_now = true)
 	sprint_button.button_up.connect(func(): sprint_now = false)
+	var up_button := _button(root, "▲", Vector2(112, -178), Vector2(68, 62))
+	up_button.anchor_top = 1
+	up_button.anchor_bottom = 1
+	up_button.button_down.connect(func(): touch_direction.y = -1)
+	up_button.button_up.connect(func(): touch_direction.y = 0)
+	var down_button := _button(root, "▼", Vector2(112, -45), Vector2(68, 62))
+	down_button.anchor_top = 1
+	down_button.anchor_bottom = 1
+	down_button.button_down.connect(func(): touch_direction.y = 1)
+	down_button.button_up.connect(func(): touch_direction.y = 0)
+	var left_button := _button(root, "◀", Vector2(42, -111), Vector2(68, 62))
+	left_button.anchor_top = 1
+	left_button.anchor_bottom = 1
+	left_button.button_down.connect(func(): touch_direction.x = -1)
+	left_button.button_up.connect(func(): touch_direction.x = 0)
+	var right_button := _button(root, "▶", Vector2(182, -111), Vector2(68, 62))
+	right_button.anchor_top = 1
+	right_button.anchor_bottom = 1
+	right_button.button_down.connect(func(): touch_direction.x = 1)
+	right_button.button_up.connect(func(): touch_direction.x = 0)
 	var switch_button := _button(root, "SWITCH", Vector2(155, -85), Vector2(120, 58))
 	switch_button.anchor_top = 1
 	switch_button.anchor_bottom = 1
@@ -256,9 +277,9 @@ func _physics_process(delta: float) -> void:
 		return
 	var controlled := home[active]
 	var direction := Vector3(
-		Input.get_action_strength("right") - Input.get_action_strength("left"),
+		Input.get_action_strength("right") - Input.get_action_strength("left") + touch_direction.x,
 		0,
-		Input.get_action_strength("down") - Input.get_action_strength("up")
+		Input.get_action_strength("down") - Input.get_action_strength("up") + touch_direction.y
 	)
 	if direction.length() > 1:
 		direction = direction.normalized()
