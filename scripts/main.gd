@@ -17,6 +17,7 @@ var shoot_now := false
 var pass_now := false
 var sprint_now := false
 var touch_direction := Vector2.ZERO
+var facing_direction := Vector3(1, 0, 0)
 
 func _ready() -> void:
 	_add_input("up", KEY_W)
@@ -283,6 +284,8 @@ func _physics_process(delta: float) -> void:
 	)
 	if direction.length() > 1:
 		direction = direction.normalized()
+	if direction.length() > 0.05:
+		facing_direction = direction.normalized()
 	var speed := 12.0 if sprint_now or Input.is_action_pressed("sprint") else 8.0
 	controlled.velocity = Vector3(direction.x * speed, 0, direction.z * speed)
 	controlled.move_and_slide()
@@ -303,9 +306,9 @@ func _physics_process(delta: float) -> void:
 	var distance := controlled.global_position.distance_to(ball.global_position)
 	if distance < 2.8:
 		if shoot_now or Input.is_action_just_pressed("shoot"):
-			ball.apply_central_impulse(Vector3(24, 5, 0))
+			ball.apply_central_impulse(facing_direction * 24.0 + Vector3.UP * 5.0)
 		elif pass_now or Input.is_action_just_pressed("pass"):
-			ball.apply_central_impulse(Vector3(10, 2, 0))
+			ball.apply_central_impulse(facing_direction * 10.0 + Vector3.UP * 2.0)
 	for opponent in away:
 		if opponent.global_position.distance_to(ball.global_position) < 1.9:
 			ball.apply_central_impulse(Vector3(-7, 1, randf_range(-3, 3)))
