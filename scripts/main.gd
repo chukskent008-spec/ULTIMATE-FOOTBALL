@@ -129,12 +129,32 @@ func _player(pos: Vector3, color: Color) -> CharacterBody3D:
 	p.position = pos
 	var visual := MeshInstance3D.new()
 	var capsule := CapsuleMesh.new()
-	capsule.radius = 0.72
-	capsule.height = 2.4
+	capsule.radius = 0.55
+	capsule.height = 1.8
 	visual.mesh = capsule
-	visual.position.y = 1.2
+	visual.position.y = 1.25
 	visual.material_override = _mat(color)
 	p.add_child(visual)
+
+	var head := MeshInstance3D.new()
+	var head_mesh := SphereMesh.new()
+	head_mesh.radius = 0.38
+	head_mesh.height = 0.76
+	head.mesh = head_mesh
+	head.position = Vector3(0, 2.35, 0)
+	head.material_override = _mat(Color(0.72, 0.48, 0.32))
+	p.add_child(head)
+
+	for side in [-1.0, 1.0]:
+		var leg := MeshInstance3D.new()
+		var leg_mesh := CapsuleMesh.new()
+		leg_mesh.radius = 0.2
+		leg_mesh.height = 0.95
+		leg.mesh = leg_mesh
+		leg.position = Vector3(side * 0.25, 0.48, 0)
+		leg.material_override = _mat(Color(0.08, 0.09, 0.12))
+		p.add_child(leg)
+
 	var collision := CollisionShape3D.new()
 	var shape := CapsuleShape3D.new()
 	shape.radius = 0.72
