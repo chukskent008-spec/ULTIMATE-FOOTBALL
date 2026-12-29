@@ -356,7 +356,7 @@ func _physics_process(delta: float) -> void:
 		else:
 			away_score += 1
 			info_label.text = "GOAL! RED TEAM"
-		ball.position = Vector3(0, 0.8, 0)
+		ball.position = Vector3(0, 0.52, 0)
 		ball.linear_velocity = Vector3.ZERO
 	shoot_now = false
 	pass_now = false
