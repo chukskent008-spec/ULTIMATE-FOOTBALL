@@ -66,6 +66,14 @@ func _build_pitch() -> void:
 	ground.position.y = -0.2
 	ground.material_override = _mat(Color(0.08, 0.4, 0.16))
 	add_child(ground)
+	var pitch_body := StaticBody3D.new()
+	pitch_body.position.y = -0.2
+	var pitch_collision := CollisionShape3D.new()
+	var pitch_shape := BoxShape3D.new()
+	pitch_shape.size = Vector3(FIELD_LENGTH, 0.3, FIELD_WIDTH)
+	pitch_collision.shape = pitch_shape
+	pitch_body.add_child(pitch_collision)
+	add_child(pitch_body)
 	for i in range(8):
 		var stripe := MeshInstance3D.new()
 		var sm := BoxMesh.new()
@@ -178,7 +186,7 @@ func _build_players() -> void:
 
 func _build_ball() -> void:
 	ball = RigidBody3D.new()
-	ball.position = Vector3(0, 0.8, 0)
+	ball.position = Vector3(0, 0.52, 0)
 	ball.mass = 0.45
 	ball.linear_damp = 0.35
 	var visual := MeshInstance3D.new()
