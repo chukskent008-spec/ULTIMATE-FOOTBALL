@@ -293,7 +293,14 @@ func _kickoff() -> void:
 	ball.linear_velocity = Vector3.ZERO
 
 func _switch() -> void:
-	active = (active + 1) % home.size()
+	var nearest := active
+	var best_distance := INF
+	for i in range(home.size()):
+		var distance := home[i].global_position.distance_to(ball.global_position)
+		if distance < best_distance:
+			best_distance = distance
+			nearest = i
+	active = nearest
 
 func _process(delta: float) -> void:
 	if playing:
@@ -325,12 +332,14 @@ func _physics_process(delta: float) -> void:
 		if i != active:
 			var teammate := home[i]
 			var target := Vector3(clampf(ball.position.x - 7, -42, 42), 0, clampf(ball.position.z + (i - 5) * 2, -25, 25))
-			teammate.position = teammate.position.move_toward(target, 2.5 * delta)
+			if i == 0:
+				target = Vector3(-43, 0, clampf(ball.position.z * 0.55, -6.0, 6.0))
+			teammate.position = teammate.position.move_toward(target, 3.0 * delta)
 		var opponent := away[i]
 		var target_away := ball.position
 		if i == 0:
-			target_away.x = clampf(ball.position.x + 38, 30, 44)
-		opponent.position = opponent.position.move_toward(Vector3(target_away.x, 0, target_away.z), 4.0 * delta)
+			target_away = Vector3(43, 0, clampf(ball.position.z * 0.55, -6.0, 6.0))
+		opponent.position = opponent.position.move_toward(Vector3(target_away.x, 0, target_away.z), 3.0 * delta if i == 0 else 4.0 * delta)
 	var distance := controlled.global_position.distance_to(ball.global_position)
 	if distance < 2.8:
 		if shoot_now or Input.is_action_just_pressed("shoot"):
