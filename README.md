@@ -1,19 +1,30 @@
 # Ultimate Football
 
-An offline 3D 11-a-side football game for Android, built with Godot 4.
+Offline 3D 11-a-side football prototype for Android, built with Godot 4.
 
-## Project status
+## Prototype files now in the repository
+- 3D pitch, markings and goals
+- Two teams of 11 procedural placeholder players
+- Ball physics and basic opponent movement
+- Keyboard and on-screen touch buttons
+- Scoreboard and goal detection
+- Android export preset and GitHub Actions workflow
 
-This repository is being set up for the first playable prototype. The planned prototype includes a 3D pitch, two teams of 11 players, ball physics, basic team AI, goals, a scoreboard, match controls, and Android export support.
+## Controls
+- Move: WASD
+- Shoot: Space
+- Pass: E
+- Sprint: Shift
+- Switch player: Tab
 
-## Development target
+On Android, use the on-screen controls.
 
-- Engine: Godot 4.4.1
-- Renderer: Compatibility
-- Platform: Android (landscape)
-- Package: `com.chukskent.ultimatefootball`
-- Mode: Offline, 11-a-side
+## Build target
+- Godot 4.4.1
+- Compatibility renderer
+- Android arm64
+- Package: com.chukskent.ultimatefootball
+- Offline play
 
-## Build status
-
-No verified Android APK is available yet. The game must be imported and exported with Godot before an APK can be called tested or ready to install.
+## Status
+Early prototype. It has not yet been validated in the Godot editor or on an Android device. An Android APK is not yet available.
