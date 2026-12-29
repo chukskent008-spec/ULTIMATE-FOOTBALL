@@ -53,6 +53,18 @@ jobs:
           unzip -o /tmp/godot-templates.tpz -d /tmp/godot-templates
           cp /tmp/godot-templates/templates/* "$HOME/.local/share/godot/export_templates/4.4.1.stable/"
 
+      - name: Verify Android SDK layout
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          echo "SDK root contents:"
+          ls -la "$ANDROID_HOME"
+          echo "Build tools:"
+          ls -la "$ANDROID_HOME/build-tools" || true
+          echo "Platform tools:"
+          ls -la "$ANDROID_HOME/platform-tools" || true
+          echo "SDK packages:"
+          sdkmanager --list_installed
+
       - name: Export Android APK
         run: |
           mkdir -p build
