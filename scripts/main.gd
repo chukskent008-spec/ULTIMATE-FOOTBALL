@@ -289,7 +289,7 @@ func _button(parent: Control, caption: String, pos: Vector2, size: Vector2) -> B
 func _kickoff() -> void:
 	playing = true
 	info_label.text = "MATCH IN PROGRESS"
-	ball.position = Vector3(0, 0.8, 0)
+	ball.position = Vector3(0, 0.52, 0)
 	ball.linear_velocity = Vector3.ZERO
 
 func _switch() -> void:
@@ -340,7 +340,7 @@ func _physics_process(delta: float) -> void:
 	for opponent in away:
 		if opponent.global_position.distance_to(ball.global_position) < 1.9:
 			ball.apply_central_impulse(Vector3(-7, 1, randf_range(-3, 3)))
-	if absf(ball.position.x) > 49 and absf(ball.position.z) < 7.2 and ball.position.y < 5:
+	if absf(ball.position.x) > 47.0 and absf(ball.position.z) < 7.2 and ball.position.y < 5:
 		if ball.position.x > 0:
 			home_score += 1
 			info_label.text = "GOAL! BLUE TEAM"
